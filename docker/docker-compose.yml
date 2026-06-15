@@ -1,0 +1,16 @@
+# Root Docker Compose — aggregates all services via profiles.
+#
+# Usage:
+#   docker compose -f docker/docker-compose.yml --profile qdrant up -d
+#   docker compose -f docker/docker-compose.yml --profile redis  up -d
+#   docker compose -f docker/docker-compose.yml --profile milvus up -d
+#
+# Or use individual per-database files for cleaner separation:
+#   docker compose -f docker/docker-compose.qdrant.yml up -d
+#   docker compose -f docker/docker-compose.redis.yml  up -d
+#   docker compose -f docker/docker-compose.milvus.yml up -d
+
+include:
+  - docker-compose.qdrant.yml
+  - docker-compose.redis.yml
+  - docker-compose.milvus.yml

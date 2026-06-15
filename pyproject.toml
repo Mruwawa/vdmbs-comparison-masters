@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vectordb-benchmark"
+version = "0.1.0"
+description = "Benchmark and RAG environment comparing Milvus, Qdrant, and Redis Vector Search"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Vector databases
+    "pymilvus>=2.5.6",
+    "qdrant-client>=1.13.3",
+    "redis>=5.2.1",
+    "redisvl>=0.4.1",
+    # API / server
+    "fastapi>=0.115.12",
+    "uvicorn[standard]>=0.34.2",
+    "httpx>=0.28.1",
+    # Data
+    "pandas>=2.2.3",
+    "numpy>=2.2.5",
+    "pyarrow>=20.0.0",
+    # Config / validation
+    "pydantic>=2.11.4",
+    "pydantic-settings>=2.9.1",
+    "pyyaml>=6.0.2",
+    # Analysis / visualisation
+    "matplotlib>=3.10.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.5",
+    "pytest-asyncio>=0.26.0",
+    "ruff>=0.11.9",
+]
+wikipedia = [
+    "mwparserfromhell>=0.6.6",
+    "mwxml>=0.3.3",
+]
+embedding = [
+    "sentence-transformers>=3.4.1",
+    "torch>=2.6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vectordb_benchmark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: marks tests as integration tests that require live databases (deselect with '-m not integration')",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

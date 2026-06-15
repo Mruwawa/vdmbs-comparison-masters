@@ -1,0 +1,28 @@
+common:
+  metric: cosine
+  vector_dim: 768
+
+milvus:
+  index_type: "HNSW"
+  params:
+    M: 16
+    efConstruction: 200
+  search_params:
+    ef: 64
+
+qdrant:
+  hnsw_config:
+    m: 16
+    ef_construct: 200
+  search_params:
+    hnsw_ef: 64
+
+redis:
+  index_type: "HNSW"
+  params:
+    M: 16
+    EF_CONSTRUCTION: 200
+    EF_RUNTIME: 64
+    TYPE: "FLOAT32"
+    DIM: 768
+    DISTANCE_METRIC: "COSINE"

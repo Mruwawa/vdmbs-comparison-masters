@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+
+# Data (potentially large)
+data/raw/*
+data/processed/*
+data/embeddings/*
+data/queries/*
+data/ground_truth/*
+!data/**/.gitkeep
+
+# Results
+results/raw/*
+results/aggregated/*
+results/plots/*
+!results/**/.gitkeep
+
+# Docker volumes
+volumes/
+
+# Environment variables
+.env
+
+# Node.js
+node_modules/
+dist/
+.vite/
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

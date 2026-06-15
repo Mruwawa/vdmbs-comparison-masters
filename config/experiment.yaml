@@ -1,0 +1,31 @@
+experiment:
+  # Default sizes for everyday runs; 1_000_000 is supported but must be
+  # requested explicitly via --size 1000000 on the CLI.
+  dataset_sizes: [10000, 100000]
+  top_k: [5, 10, 20]
+  concurrency: [1, 10, 50]
+  warmup_queries: 200
+  measurement_queries: 1000
+  repetitions: 5
+  timeout_seconds: 30
+  batch_size: 1000
+  random_seed: 42
+
+embedding:
+  dimension: 768
+  metric: cosine
+  model_name: "paraphrase-multilingual-mpnet-base-v2"
+
+filters:
+  enabled: [false, true]
+  default_field: "category"
+  default_value: "Biografie kanonu polskiej Wikipedii"
+  target_selectivity_range: [0.05, 0.10]
+
+paths:
+  records: "data/embeddings/documents_10k.parquet"
+  queries: "data/queries/queries.jsonl"
+  ground_truth_geometry: "data/ground_truth/geometry.jsonl"
+  ground_truth_semantic: "data/ground_truth/semantic.jsonl"
+  results_raw: "results/raw"
+  results_aggregated: "results/aggregated"

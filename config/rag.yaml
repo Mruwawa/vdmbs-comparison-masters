@@ -1,0 +1,16 @@
+judge_llm:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  # Use 0 or the lowest possible value for reproducibility.
+  temperature: 0.0
+  max_tokens: 1024
+
+eval:
+  # Each judgment is repeated r times and averaged.
+  repetitions: 3
+  top_k_values: [5, 10]
+  # Number of randomly sampled queries to evaluate (keep small to limit API costs).
+  sample_queries: 50
+
+retriever:
+  top_k: 5

@@ -1,0 +1,31 @@
+# Generated from pyproject.toml — do not edit by hand.
+# Install: pip install -r requirements.txt
+
+# Vector databases
+pymilvus==2.5.6
+qdrant-client==1.13.3
+redis==5.2.1
+redisvl==0.4.1
+
+# API / server
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+httpx==0.28.1
+
+# Data
+pandas==2.2.3
+numpy==2.2.5
+pyarrow==20.0.0
+
+# Config / validation
+pydantic==2.11.4
+pydantic-settings==2.9.1
+pyyaml==6.0.2
+
+# Analysis / visualisation
+matplotlib==3.10.3
+
+# Dev / test
+pytest==8.3.5
+pytest-asyncio==0.26.0
+ruff==0.11.9

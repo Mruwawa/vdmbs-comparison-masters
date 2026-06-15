@@ -1,0 +1,29 @@
+# Redis Vector Search — run with:
+#   docker compose -f docker/docker-compose.redis.yml up -d
+#
+# After startup, verify that FT.CREATE is available:
+#   docker exec redis-vector redis-cli FT.INFO idx:documents
+
+services:
+  redis:
+    image: redis/redis-stack-server:7.4.0-v3
+    container_name: redis-vector
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - ../volumes/redis:/data
+    environment:
+      # Persist data to disk every 60 seconds if at least 1 key changed.
+      REDIS_ARGS: "--save 60 1 --loglevel warning"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  default:
+    name: vdbms-net
+    driver: bridge

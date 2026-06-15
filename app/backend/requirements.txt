@@ -1,0 +1,7 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+httpx==0.28.1
+pydantic==2.11.4
+pyyaml==6.0.2
+# Core benchmark library — install from repo root
+# pip install -e ../../

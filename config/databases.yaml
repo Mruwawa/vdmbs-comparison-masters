@@ -1,0 +1,13 @@
+milvus:
+  uri: "http://localhost:19530"
+  collection_name: "documents"
+
+qdrant:
+  url: "http://localhost:6333"
+  collection_name: "documents"
+
+redis:
+  host: "localhost"
+  port: 6379
+  index_name: "idx:documents"
+  key_prefix: "doc:"
