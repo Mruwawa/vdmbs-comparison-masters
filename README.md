@@ -180,9 +180,3 @@ Milvus Standalone wymaga zwykle co najmniej 8 GB RAM. Jeśli Redis nie zna `FT.C
 ├── pyproject.toml
 └── requirements.txt
 ```
-
-## Skrypty Używane Do Generowania Testowych Zapytań
-
-- `scripts/generate_queries.py` — bazowe zapytania generowane z losowo próbkowanych chunków.
-- `scripts/generate_queries_j2.py` — zapytania LLM dla J2, używane do oceny semantycznej precyzji.
-- `scripts/generate_queries_j4.py` — ręcznie wpisywane zapytania dla J4/J5, z trybem wznawiania i osobnym embeddingowaniem draftu.
